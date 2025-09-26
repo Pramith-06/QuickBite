@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickBite - Online Food Ordering</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Custom CSS - Embedded -->
+    <style>
+      /* Custom CSS for Food Ordering Website */
+
+      :root {
+        --primary-color: #1abc9c;
+        --secondary-color: #2c3e50;
+        --accent-color: #f39c12;
+        --success-color: #27ae60;
+        --danger-color: #e74c3c;
+        --light-gray: #ecf0f1;
+        --dark-gray: #34495e;
+      }
+
+      /* General Styles */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        padding-top: 76px; /* Account for fixed navbar */
+      }
+
+      /* Navigation */
+      .navbar-brand {
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+
+      .navbar-nav .nav-link {
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-nav .nav-link:hover {
+        color: var(--primary-color) !important;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 1;
+      }
+
+      .hero-section .container {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-image {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      /* Search and Filter Section */
+      .search-filters {
+        border: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-control,
+      .form-select {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        transition: border-color 0.3s ease;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+      }
+
+      /* Button Styles */
+      .btn {
+        border-radius: 10px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .btn-primary:hover {
+        background-color: #e55a2b;
+        border-color: #e55a2b;
+        transform: translateY(-2px);
+      }
+
+      .btn-success {
+        background-color: var(--success-color);
+        border-color: var(--success-color);
+      }
+
+      .btn-success:hover {
+        background-color: #229954;
+        border-color: #229954;
+      }
+
+      /* Card Styles */
+      .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-img-top {
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover .card-img-top {
+        transform: scale(1.05);
+      }
+
+      /* Restaurant Cards */
+      .restaurant-card {
+        cursor: pointer;
+        margin-bottom: 30px;
+      }
+
+      .restaurant-rating {
+        color: var(--accent-color);
+      }
+
+      .restaurant-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .delivery-time {
+        color: var(--success-color);
+        font-size: 0.9rem;
+      }
+
+      /* Menu Item Cards */
+      .menu-item {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .menu-item-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 3;
+      }
+
+      .price-tag {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: var(--success-color);
+      }
+
+      .add-to-cart {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        z-index: 3;
+      }
+
+      /* Cart Styles */
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .cart-item:last-child {
+        border-bottom: none;
+      }
+
+      .cart-item img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .quantity-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid var(--primary-color);
+        background: white;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .quantity-btn:hover {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      /* Order Tracking */
+      .order-tracking {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .order-status {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      .status-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        position: relative;
+      }
+
+      .status-step::before {
+        content: "";
+        position: absolute;
+        top: 25px;
+        left: 50%;
+        width: 100%;
+        height: 2px;
+        background: #e9ecef;
+        z-index: 1;
+      }
+
+      .status-step:last-child::before {
+        display: none;
+      }
+
+      .status-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        margin-bottom: 10px;
+        z-index: 2;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .status-step.completed .status-icon {
+        background: var(--success-color);
+        color: white;
+      }
+
+      .status-step.active .status-icon {
+        background: var(--primary-color);
+        color: white;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .status-text {
+        font-size: 0.9rem;
+        text-align: center;
+        color: #6c757d;
+      }
+
+      .status-step.completed .status-text,
+      .status-step.active .status-text {
+        color: #333;
+        font-weight: 500;
+      }
+
+      /* Modal Styles */
+      .modal-content {
+        border: none;
+        border-radius: 15px;
+      }
+
+      .modal-header {
+        border-bottom: 1px solid #e9ecef;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+      }
+
+      .modal-header .btn-close {
+        filter: invert(1);
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 50px;
+      }
+
+      .social-links a {
+        transition: color 0.3s ease;
+      }
+
+      .social-links a:hover {
+        color: var(--primary-color) !important;
+      }
+
+      /* Animations */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Loading Spinner */
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--primary-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero-section {
+          text-align: center;
+        }
+
+        .hero-section h1 {
+          font-size: 2rem;
+        }
+
+        .search-filters {
+          margin: 20px;
+        }
+
+        .order-status {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .status-step::before {
+          display: none;
+        }
+
+        .cart-item {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        .modal-lg {
+          max-width: 95%;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .container {
+          padding: 0 15px;
+        }
+
+        .search-filters .row {
+          flex-direction: column;
+        }
+
+        .search-filters .col-md-4,
+        .search-filters .col-md-6 {
+          margin-bottom: 15px;
+        }
+
+        .card {
+          margin-bottom: 20px;
+        }
+
+        .hero-section .display-4 {
+          font-size: 1.75rem;
+        }
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary-color);
+        border-radius: 4px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #e55a2b;
+      }
+
+      /* Dietary badges */
+      .dietary-badge {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-weight: 500;
+      }
+
+      .badge-vegetarian {
+        background-color: #27ae60;
+        color: white;
+      }
+
+      .badge-vegan {
+        background-color: #2ecc71;
+        color: white;
+      }
+
+      .badge-gluten-free {
+        background-color: #f39c12;
+        color: white;
+      }
+
+      /* Price range indicators */
+      .price-range {
+        color: var(--success-color);
+        font-weight: bold;
+      }
+
+      /* Special offers */
+      .offer-badge {
+        background: linear-gradient(45deg, #1abc9c, #f39c12);
+        color: white;
+        font-size: 0.8rem;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+
+      /* Enhanced hover effects */
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      .restaurant-card .card-body {
+        position: relative;
+      }
+
+      /* Improved form styling */
+      .form-label {
+        font-weight: 500;
+        color: var(--dark-gray);
+        margin-bottom: 8px;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+      }
+
+      /* Empty state styling */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6c757d;
+      }
+
+      .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        opacity: 0.5;
+      }
+
+      /* Success state styling */
+      .success-state {
+        text-align: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+        color: white;
+        border-radius: 15px;
+        margin: 20px 0;
+      }
+
+      .success-state i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+      }
+
+      /* Additional navbar scroll effect */
+      .navbar-scrolled {
+        background-color: rgba(33, 37, 41, 0.95) !important;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-utensils"></i> QuickBite
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#restaurants">Restaurants</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#menu">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#orders">Orders</a>
+            </li>
+            <li class="nav-item">
+              <button
+                class="btn btn-outline-light ms-2"
+                data-bs-toggle="modal"
+                data-bs-target="#cartModal"
+              >
+                <i class="fas fa-shopping-cart"></i> Cart (<span id="cartCount"
+                  >0</span
+                >)
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center min-vh-100">
+          <div class="col-lg-6">
+            <h1 class="display-4 text-white mb-4">
+              Order Your Favorite Food Online
+            </h1>
+            <p class="lead text-white mb-4">
+              Discover amazing restaurants and delicious meals delivered right
+              to your doorstep.
+            </p>
+            <a href="#restaurants" class="btn btn-primary btn-lg">
+              <i class="fas fa-search"></i> Browse Restaurants
+            </a>
+          </div>
+          <div class="col-lg-6">
+            <div class="hero-image text-center">
+              <i class="fas fa-hamburger fa-10x text-white opacity-75"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section id="filters" class="py-5 bg-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="search-filters bg-white p-4 rounded shadow">
+              <h3 class="mb-4 text-center">Find Your Perfect Meal</h3>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="searchInput"
+                    placeholder="Search restaurants or food..."
+                  />
+                </div>
+                <div class="col-md-6">
+                  <select class="form-select" id="cuisineFilter">
+                    <option value="">All Cuisines</option>
+                    <option value="italian">Italian</option>
+                    <option value="chinese">Chinese</option>
+                    <option value="indian">Indian</option>
+                    <option value="mexican">Mexican</option>
+                    <option value="fast-food">Fast Food</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <select class="form-select" id="dietaryFilter">
+                    <option value="">All Dietary</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="gluten-free">Gluten Free</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <select class="form-select" id="priceFilter">
+                    <option value="">All Prices</option>
+                    <option value="budget">$ Budget</option>
+                    <option value="moderate">$$ Moderate</option>
+                    <option value="premium">$$$ Premium</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  
+<div class="col-md-4">
+  <select class="form-select" id="sortRating">
+    <option value="">Sort by Rating</option>
+    <option value="high">Highest First</option>
+    <option value="low">Lowest First</option>
+  </select>
+</div>
+
+                  <button class="btn btn-primary w-100" onclick="applyFilters()"
+                  >
+                    <i class="fas fa-filter"></i> Apply Filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restaurants Section -->
+    <section id="restaurants" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5">Popular Restaurants</h2>
+        <div class="row" id="restaurantsList">
+          <!-- Restaurants will be loaded here dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center mb-5">Featured Menu Items</h2>
+        <div class="row" id="menuItems">
+          <!-- Menu items will be loaded here dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section id="orders" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-5">Order Tracking</h2>
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div id="orderTracking" class="order-tracking">
+              <!-- Order tracking will be displayed here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-shopping-cart"></i> Your Cart
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="cartItems">
+              <p class="text-center text-muted">Your cart is empty</p>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between">
+              <strong>Total: $<span id="cartTotal">0.00</span></strong>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Continue Shopping
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="proceedToCheckout()"
+              id="checkoutBtn"
+              disabled
+            >
+              <i class="fas fa-credit-card"></i> Proceed to Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-credit-card"></i> Checkout
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="checkoutForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <h6>Delivery Information</h6>
+                  <div class="mb-3">
+                    <label for="fullName" class="form-label">Full Name</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="fullName"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="phone"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="address" class="form-label"
+                      >Delivery Address</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="address"
+                      rows="3"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <h6>Order Type</h6>
+                  <div class="mb-3">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="orderType"
+                        id="delivery"
+                        value="delivery"
+                        checked
+                      />
+                      <label class="form-check-label" for="delivery">
+                        <i class="fas fa-truck"></i> Delivery ($2.99)
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="orderType"
+                        id="pickup"
+                        value="pickup"
+                      />
+                      <label class="form-check-label" for="pickup">
+                        <i class="fas fa-walking"></i> Pickup (Free)
+                      </label>
+                    </div>
+                  </div>
+                  <h6>Payment Method</h6>
+                  <div class="mb-3">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="paymentMethod"
+                        id="card"
+                        value="card"
+                        checked
+                      />
+                      <label class="form-check-label" for="card">
+                        <i class="fas fa-credit-card"></i> Credit/Debit Card
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="paymentMethod"
+                        id="cash"
+                        value="cash"
+                      />
+                      <label class="form-check-label" for="cash">
+                        <i class="fas fa-money-bill"></i> Cash on Delivery
+                      </label>
+                    </div>
+                  </div>
+                  <div id="cardDetails">
+                    <div class="mb-3">
+                      <label for="cardNumber" class="form-label"
+                        >Card Number</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="cardNumber"
+                        placeholder="1234 5678 9012 3456"
+                      />
+                    </div>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <label for="expiry" class="form-label"
+                          >Expiry Date</label
+                        >
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="expiry"
+                          placeholder="MM/YY"
+                        />
+                      </div>
+                      <div class="col-md-6">
+                        <label for="cvv" class="form-label">CVV</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="cvv"
+                          placeholder="123"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <div
+              class="w-100 d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <strong>Total: $<span id="checkoutTotal">0.00</span></strong>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-success"
+                  onclick="placeOrder()"
+                >
+                  <i class="fas fa-check"></i> Place Order
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h5><i class="fas fa-utensils"></i> QuickBite</h5>
+            <p>Your favorite food, delivered fast and fresh.</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p>&copy; 2025 QuickBite. All rights reserved.</p>
+            <div class="social-links">
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Custom JavaScript - Embedded -->
+    <script>
+      // Food Ordering Website JavaScript
+
+      // Sample data
+      const restaurants = [
+        {
+          id: 1,
+          name: "Bella Italia",
+          cuisine: "italian",
+          rating: 4.8,
+          deliveryTime: "25-30 min",
+          priceRange: "moderate",
+          image:
+            "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=300&fit=crop",
+          featured: true,
+        },
+        {
+          id: 2,
+          name: "Dragon Palace",
+          cuisine: "chinese",
+          rating: 4.6,
+          deliveryTime: "30-35 min",
+          priceRange: "budget",
+          image:
+            "https://images.unsplash.com/photo-1526318896980-cf78ec5d3d95?w=400&h=300&fit=crop",
+          featured: true,
+        },
+        {
+          id: 3,
+          name: "Spice Garden",
+          cuisine: "indian",
+          rating: 4.7,
+          deliveryTime: "20-25 min",
+          priceRange: "budget",
+          image:
+            "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop",
+          featured: false,
+        },
+        {
+          id: 4,
+          name: "Taco Fiesta",
+          cuisine: "mexican",
+          rating: 4.5,
+          deliveryTime: "15-20 min",
+          priceRange: "budget",
+          image:
+            "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&h=300&fit=crop",
+          featured: true,
+        },
+        {
+          id: 5,
+          name: "Burger Junction",
+          cuisine: "fast-food",
+          rating: 4.3,
+          deliveryTime: "10-15 min",
+          priceRange: "budget",
+          image:
+            "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=300&fit=crop",
+          featured: false,
+        },
+        {
+          id: 6,
+          name: "Fine Dining Bistro",
+          cuisine: "italian",
+          rating: 4.9,
+          deliveryTime: "45-50 min",
+          priceRange: "premium",
+          image:
+            "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop",
+          featured: true,
+        },
+      ];
+
+      const menuItems = [
+        {
+          id: 1,
+          restaurantId: 1,
+          name: "Margherita Pizza",
+          description: "Fresh tomatoes, mozzarella cheese, basil leaves",
+          price: 16.99,
+          category: "pizza",
+          dietary: ["vegetarian"],
+          image:
+            "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop",
+          popular: true,
+        },
+        {
+          id: 2,
+          restaurantId: 1,
+          name: "Pasta Carbonara",
+          description: "Creamy pasta with bacon, eggs, and parmesan cheese",
+          price: 18.5,
+          category: "pasta",
+          dietary: [],
+          image:
+            "https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?w=400&h=300&fit=crop",
+          popular: false,
+        },
+        {
+          id: 3,
+          restaurantId: 2,
+          name: "Sweet & Sour Chicken",
+          description:
+            "Crispy chicken with bell peppers in sweet and sour sauce",
+          price: 15.99,
+          category: "chicken",
+          dietary: [],
+          image:
+            "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&h=300&fit=crop",
+          popular: true,
+        },
+        {
+          id: 4,
+          restaurantId: 2,
+          name: "Vegetable Fried Rice",
+          description: "Wok-fried rice with mixed vegetables and soy sauce",
+          price: 12.99,
+          category: "rice",
+          dietary: ["vegetarian", "vegan"],
+          image:
+            "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop",
+          popular: false,
+        },
+        {
+          id: 5,
+          restaurantId: 3,
+          name: "Chicken Tikka Masala",
+          description: "Tender chicken in creamy tomato and spice sauce",
+          price: 17.99,
+          category: "curry",
+          dietary: ["gluten-free"],
+          image:
+            "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&h=300&fit=crop",
+          popular: true,
+        },
+        {
+          id: 6,
+          restaurantId: 3,
+          name: "Dal Tadka",
+          description: "Yellow lentils with aromatic spices and herbs",
+          price: 13.99,
+          category: "vegetarian",
+          dietary: ["vegetarian", "vegan", "gluten-free"],
+          image:
+            "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=300&fit=crop",
+          popular: false,
+        },
+        {
+          id: 7,
+          restaurantId: 4,
+          name: "Beef Burrito",
+          description: "Seasoned beef with rice, beans, and fresh salsa",
+          price: 14.99,
+          category: "burrito",
+          dietary: [],
+          image:
+            "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&h=300&fit=crop",
+          popular: true,
+        },
+        {
+          id: 8,
+          restaurantId: 4,
+          name: "Veggie Quesadilla",
+          description: "Grilled tortilla with cheese and mixed vegetables",
+          price: 11.99,
+          category: "quesadilla",
+          dietary: ["vegetarian"],
+          image:
+            "https://images.unsplash.com/photo-1599974021122-479a96c78816?w=400&h=300&fit=crop",
+          popular: false,
+        },
+        {
+          id: 9,
+          restaurantId: 5,
+          name: "Classic Burger",
+          description: "Beef patty with lettuce, tomato, onion, and cheese",
+          price: 13.99,
+          category: "burger",
+          dietary: [],
+          image:
+            "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=300&fit=crop",
+          popular: true,
+        },
+        {
+          id: 10,
+          restaurantId: 5,
+          name: "Chicken Wings",
+          description: "Crispy wings with choice of buffalo or BBQ sauce",
+          price: 12.99,
+          category: "wings",
+          dietary: ["gluten-free"],
+          image:
+            "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&h=300&fit=crop",
+          popular: false,
+        },
+      ];
+
+      // Cart management
+      let cart = [];
+      let currentOrders = [];
+
+      // Initialize the application
+      $(document).ready(function () {
+        loadRestaurants();
+        loadMenuItems();
+        loadOrderTracking();
+        setupEventListeners();
+        updateCartDisplay();
+      });
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Search functionality
+        $("#searchInput").on("input", debounce(applyFilters, 300));
+
+        // Filter change handlers
+        $("#cuisineFilter, #dietaryFilter, #priceFilter").on(
+          "change",
+          applyFilters
+        );
+
+        // Payment method toggle
+        $('input[name="paymentMethod"]').on("change", function () {
+          if ($(this).val() === "card") {
+            $("#cardDetails").show();
+          } else {
+            $("#cardDetails").hide();
+          }
+        });
+
+        // Order type change
+        $('input[name="orderType"]').on("change", updateCheckoutTotal);
+
+        // Smooth scrolling for navigation links
+        $('a[href^="#"]').on("click", function (e) {
+          e.preventDefault();
+          const target = $($(this).attr("href"));
+          if (target.length) {
+            $("html, body").animate(
+              {
+                scrollTop: target.offset().top - 80,
+              },
+              1000
+            );
+          }
+        });
+
+        // Add scroll effect to navbar
+        $(window).scroll(function () {
+          if ($(this).scrollTop() > 50) {
+            $(".navbar").addClass("navbar-scrolled");
+          } else {
+            $(".navbar").removeClass("navbar-scrolled");
+          }
+        });
+      }
+
+      // Load restaurants
+      function loadRestaurants() {
+        const restaurantsContainer = $("#restaurantsList");
+        restaurantsContainer.empty();
+
+        restaurants.forEach((restaurant) => {
+          const restaurantCard = createRestaurantCard(restaurant);
+          restaurantsContainer.append(restaurantCard);
+        });
+
+        // Add fade-in animation
+        $(".restaurant-card").addClass("fade-in");
+      }
+
+      // Create restaurant card
+      function createRestaurantCard(restaurant) {
+        const priceSymbol = getPriceSymbol(restaurant.priceRange);
+        const featuredBadge = restaurant.featured
+          ? '<span class="badge bg-warning position-absolute top-0 end-0 m-2">Featured</span>'
+          : "";
+
+        return `
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card restaurant-card" onclick="viewRestaurantMenu(${
+                  restaurant.id
+                })">
+                    <div class="position-relative">
+                        <img src="${
+                          restaurant.image
+                        }" class="card-img-top" alt="${restaurant.name}">
+                        ${featuredBadge}
+                    </div>
+                    <div class="card-body">
+                        <div class="restaurant-info">
+                            <h5 class="card-title mb-1">${restaurant.name}</h5>
+                            <span class="price-range">${priceSymbol}</span>
+                        </div>
+                        <p class="card-text text-muted mb-2">${
+                          restaurant.cuisine.charAt(0).toUpperCase() +
+                          restaurant.cuisine.slice(1)
+                        } Cuisine</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="restaurant-rating">
+                                <i class="fas fa-star"></i> ${restaurant.rating}
+                            </div>
+                            <div class="delivery-time">
+                                <i class="fas fa-clock"></i> ${
+                                  restaurant.deliveryTime
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+      }
+
+      // Load menu items
+      function loadMenuItems() {
+        const menuContainer = $("#menuItems");
+        menuContainer.empty();
+
+        // Show popular items first
+        const popularItems = menuItems
+          .filter((item) => item.popular)
+          .slice(0, 6);
+
+        popularItems.forEach((item) => {
+          const restaurant = restaurants.find(
+            (r) => r.id === item.restaurantId
+          );
+          const menuCard = createMenuItemCard(item, restaurant);
+          menuContainer.append(menuCard);
+        });
+
+        // Add fade-in animation
+        $(".menu-item").addClass("fade-in");
+      }
+
+      // Create menu item card
+      function createMenuItemCard(item, restaurant) {
+        const dietaryBadges = item.dietary
+          .map(
+            (diet) =>
+              `<span class="badge dietary-badge badge-${diet}">${diet}</span>`
+          )
+          .join(" ");
+
+        const popularBadge = item.popular
+          ? '<span class="badge bg-danger menu-item-badge">Popular</span>'
+          : "";
+
+        return `
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card menu-item">
+                    <div class="position-relative">
+                        <img src="${item.image}" class="card-img-top" alt="${
+          item.name
+        }">
+                        ${popularBadge}
+                        <button class="btn btn-primary btn-sm add-to-cart" onclick="addToCart(${
+                          item.id
+                        })">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">${item.name}</h5>
+                        <p class="card-text text-muted small">${
+                          restaurant.name
+                        }</p>
+                        <p class="card-text">${item.description}</p>
+                        <div class="mb-2">
+                            ${dietaryBadges}
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="price-tag">$${item.price.toFixed(
+                              2
+                            )}</span>
+                            <button class="btn btn-outline-primary btn-sm" onclick="addToCart(${
+                              item.id
+                            })">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+      }
+
+      // View restaurant menu
+      function viewRestaurantMenu(restaurantId) {
+        const restaurant = restaurants.find((r) => r.id === restaurantId);
+        const restaurantMenuItems = menuItems.filter(
+          (item) => item.restaurantId === restaurantId
+        );
+
+        // Clear and update menu section
+        const menuContainer = $("#menuItems");
+        menuContainer.empty();
+
+        // Add restaurant header
+        $("#menu h2").text(`${restaurant.name} Menu`);
+
+        restaurantMenuItems.forEach((item) => {
+          const menuCard = createMenuItemCard(item, restaurant);
+          menuContainer.append(menuCard);
+        });
+
+        // Scroll to menu section
+        $("html, body").animate(
+          {
+            scrollTop: $("#menu").offset().top - 80,
+          },
+          1000
+        );
+      }
+
+      // Add item to cart
+      function addToCart(itemId) {
+        const item = menuItems.find((i) => i.id === itemId);
+        const restaurant = restaurants.find((r) => r.id === item.restaurantId);
+
+        const existingItem = cart.find((cartItem) => cartItem.id === itemId);
+
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            ...item,
+            restaurantName: restaurant.name,
+            quantity: 1,
+          });
+        }
+
+        updateCartDisplay();
+        showNotification(`${item.name} added to cart!`, "success");
+      }
+
+      // Update cart display
+      function updateCartDisplay() {
+        const cartCount = cart.reduce(
+          (total, item) => total + item.quantity,
+          0
+        );
+        const cartTotal = cart.reduce(
+          (total, item) => total + item.price * item.quantity,
+          0
+        );
+
+        $("#cartCount").text(cartCount);
+        $("#cartTotal").text(cartTotal.toFixed(2));
+
+        const cartItemsContainer = $("#cartItems");
+
+        if (cart.length === 0) {
+          cartItemsContainer.html(
+            '<p class="text-center text-muted">Your cart is empty</p>'
+          );
+          $("#checkoutBtn").prop("disabled", true);
+        } else {
+          cartItemsContainer.empty();
+          cart.forEach((item) => {
+            const cartItemHtml = createCartItemHtml(item);
+            cartItemsContainer.append(cartItemHtml);
+          });
+          $("#checkoutBtn").prop("disabled", false);
+        }
+      }
+
+      // Create cart item HTML
+      function createCartItemHtml(item) {
+        const itemTotal = (item.price * item.quantity).toFixed(2);
+
+        return `
+            <div class="cart-item" data-item-id="${item.id}">
+                <div class="d-flex align-items-center">
+                    <img src="${item.image}" alt="${item.name}" class="me-3">
+                    <div>
+                        <h6 class="mb-1">${item.name}</h6>
+                        <small class="text-muted">${item.restaurantName}</small>
+                        <div class="mt-1">$${item.price.toFixed(2)} each</div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="quantity-controls me-3">
+                        <button class="quantity-btn" onclick="updateCartItemQuantity(${
+                          item.id
+                        }, -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="mx-2">${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateCartItemQuantity(${
+                          item.id
+                        }, 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="text-end">
+                        <div class="fw-bold">$${itemTotal}</div>
+                        <button class="btn btn-sm btn-outline-danger mt-1" onclick="removeFromCart(${
+                          item.id
+                        })">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+      }
+
+      // Update cart item quantity
+      function updateCartItemQuantity(itemId, change) {
+        const cartItem = cart.find((item) => item.id === itemId);
+
+        if (cartItem) {
+          cartItem.quantity += change;
+
+          if (cartItem.quantity <= 0) {
+            removeFromCart(itemId);
+          } else {
+            updateCartDisplay();
+          }
+        }
+      }
+
+      // Remove item from cart
+      function removeFromCart(itemId) {
+        cart = cart.filter((item) => item.id !== itemId);
+        updateCartDisplay();
+
+        const item = menuItems.find((i) => i.id === itemId);
+        showNotification(`${item.name} removed from cart`, "warning");
+      }
+
+      // Proceed to checkout
+      function proceedToCheckout() {
+        if (cart.length === 0) return;
+
+        updateCheckoutTotal();
+        $("#cartModal").modal("hide");
+        $("#checkoutModal").modal("show");
+      }
+
+      // Update checkout total
+      function updateCheckoutTotal() {
+        const subtotal = cart.reduce(
+          (total, item) => total + item.price * item.quantity,
+          0
+        );
+        const deliveryFee =
+          $('input[name="orderType"]:checked').val() === "delivery" ? 2.99 : 0;
+        const total = subtotal + deliveryFee;
+
+        $("#checkoutTotal").text(total.toFixed(2));
+      }
+
+      // Place order
+      function placeOrder() {
+        const form = $("#checkoutForm");
+
+        // Basic form validation
+        if (!form[0].checkValidity()) {
+          form[0].reportValidity();
+          return;
+        }
+
+        // Create order object
+        const order = {
+          id: Date.now(),
+          items: [...cart],
+          customer: {
+            name: $("#fullName").val(),
+            email: $("#email").val(),
+            phone: $("#phone").val(),
+            address: $("#address").val(),
+          },
+          orderType: $('input[name="orderType"]:checked').val(),
+          paymentMethod: $('input[name="paymentMethod"]:checked').val(),
+          status: "confirmed",
+          timestamp: new Date(),
+          total: parseFloat($("#checkoutTotal").text()),
+        };
+
+        // Add to orders
+        currentOrders.push(order);
+
+        // Clear cart
+        cart = [];
+        updateCartDisplay();
+
+        // Close modal and show success
+        $("#checkoutModal").modal("hide");
+        showOrderConfirmation(order);
+
+        // Start order tracking simulation
+        simulateOrderProgress(order.id);
+      }
+
+      // Show order confirmation
+      function showOrderConfirmation(order) {
+        // Show confirmation modal or notification
+        showNotification("Order placed successfully!", "success");
+
+        // Update order tracking section
+        loadOrderTracking();
+
+        // Scroll to orders section after a delay
+        setTimeout(() => {
+          $("html, body").animate(
+            {
+              scrollTop: $("#orders").offset().top - 80,
+            },
+            1000
+          );
+        }, 2000);
+      }
+
+      // Load order tracking
+      function loadOrderTracking() {
+        const trackingContainer = $("#orderTracking");
+
+        if (currentOrders.length === 0) {
+          trackingContainer.html(`
+              <div class="empty-state">
+                  <i class="fas fa-receipt"></i>
+                  <h4>No Active Orders</h4>
+                  <p>Place an order to track it here!</p>
+                  <button class="btn btn-primary" onclick="$('#restaurants')[0].scrollIntoView({behavior: 'smooth'})">
+                      Browse Restaurants
+                  </button>
+              </div>
+          `);
+        } else {
+          trackingContainer.empty();
+          currentOrders.forEach((order) => {
+            const orderTrackingHtml = createOrderTrackingHtml(order);
+            trackingContainer.append(orderTrackingHtml);
+          });
+        }
+      }
+
+      // Create order tracking HTML
+      function createOrderTrackingHtml(order) {
+        const statusSteps = [
+          { key: "confirmed", label: "Order Confirmed", icon: "fas fa-check" },
+          {
+            key: "preparing",
+            label: "Preparing Food",
+            icon: "fas fa-utensils",
+          },
+          {
+            key: "ready",
+            label:
+              order.orderType === "delivery"
+                ? "Out for Delivery"
+                : "Ready for Pickup",
+            icon:
+              order.orderType === "delivery" ? "fas fa-truck" : "fas fa-clock",
+          },
+          {
+            key: "delivered",
+            label: order.orderType === "delivery" ? "Delivered" : "Completed",
+            icon: "fas fa-check-circle",
+          },
+        ];
+
+        const currentStatusIndex = getStatusIndex(order.status);
+
+        const statusStepsHtml = statusSteps
+          .map((step, index) => {
+            let stepClass = "";
+            if (index < currentStatusIndex) stepClass = "completed";
+            else if (index === currentStatusIndex) stepClass = "active";
+
+            return `
+                <div class="status-step ${stepClass}">
+                    <div class="status-icon">
+                        <i class="${step.icon}"></i>
+                    </div>
+                    <div class="status-text">${step.label}</div>
+                </div>
+            `;
+          })
+          .join("");
+
+        return `
+            <div class="order-card mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5>Order #${order.id}</h5>
+                    <span class="badge bg-primary">${
+                      order.status.charAt(0).toUpperCase() +
+                      order.status.slice(1)
+                    }</span>
+                </div>
+                <div class="order-status">
+                    ${statusStepsHtml}
+                </div>
+                <div class="order-details mt-3">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <small class="text-muted">Customer:</small><br>
+                            <strong>${order.customer.name}</strong>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <small class="text-muted">Total:</small><br>
+                            <strong>$${order.total.toFixed(2)}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+      }
+
+      // Get status index for order progression
+      function getStatusIndex(status) {
+        const statusMap = {
+          confirmed: 0,
+          preparing: 1,
+          ready: 2,
+          delivered: 3,
+        };
+        return statusMap[status] || 0;
+      }
+
+      // Simulate order progress
+      function simulateOrderProgress(orderId) {
+        const order = currentOrders.find((o) => o.id === orderId);
+        if (!order) return;
+
+        const statusProgression = [
+          "confirmed",
+          "preparing",
+          "ready",
+          "delivered",
+        ];
+        const delays = [0, 3000, 8000, 15000]; // Delays in milliseconds
+
+        statusProgression.forEach((status, index) => {
+          setTimeout(() => {
+            order.status = status;
+            loadOrderTracking();
+
+            if (status !== "confirmed") {
+              showNotification(
+                `Order #${orderId}: ${
+                  status.charAt(0).toUpperCase() + status.slice(1)
+                }`,
+                "info"
+              );
+            }
+          }, delays[index]);
+        });
+      }
+
+      // Apply filters
+      function applyFilters() {
+        const searchTerm = $("#searchInput").val().toLowerCase();
+        const cuisineFilter = $("#cuisineFilter").val();
+        const dietaryFilter = $("#dietaryFilter").val();
+        const priceFilter = $("#priceFilter").val();
+
+        // Filter restaurants
+        let filteredRestaurants = restaurants.filter((restaurant) => {
+          const matchesSearch =
+            restaurant.name.toLowerCase().includes(searchTerm) ||
+            restaurant.cuisine.toLowerCase().includes(searchTerm);
+          const matchesCuisine =
+            !cuisineFilter || restaurant.cuisine === cuisineFilter;
+          const matchesPrice =
+            !priceFilter || restaurant.priceRange === priceFilter;
+
+          return matchesSearch && matchesCuisine && matchesPrice;
+        });
+
+        // Filter menu items
+        let filteredMenuItems = menuItems.filter((item) => {
+          const restaurant = restaurants.find(
+            (r) => r.id === item.restaurantId
+          );
+          const matchesSearch =
+            item.name.toLowerCase().includes(searchTerm) ||
+            item.description.toLowerCase().includes(searchTerm) ||
+            restaurant.name.toLowerCase().includes(searchTerm);
+          const matchesCuisine =
+            !cuisineFilter || restaurant.cuisine === cuisineFilter;
+          const matchesDietary =
+            !dietaryFilter || item.dietary.includes(dietaryFilter);
+          const matchesPrice =
+            !priceFilter || restaurant.priceRange === priceFilter;
+
+          return (
+            matchesSearch && matchesCuisine && matchesDietary && matchesPrice
+          );
+        });
+
+        // Update displays
+        updateRestaurantsDisplay(filteredRestaurants);
+        updateMenuDisplay(filteredMenuItems);
+      }
+
+      // Update restaurants display
+      function updateRestaurantsDisplay(filteredRestaurants) {
+        const container = $("#restaurantsList");
+        container.empty();
+
+        if (filteredRestaurants.length === 0) {
+          container.html(`
+              <div class="col-12">
+                  <div class="empty-state">
+                      <i class="fas fa-search"></i>
+                      <h4>No restaurants found</h4>
+                      <p>Try adjusting your search criteria</p>
+                  </div>
+              </div>
+          `);
+        } else {
+          filteredRestaurants.forEach((restaurant) => {
+            const restaurantCard = createRestaurantCard(restaurant);
+            container.append(restaurantCard);
+          });
+        }
+      }
+
+      // Update menu display
+      function updateMenuDisplay(filteredMenuItems) {
+        const container = $("#menuItems");
+        container.empty();
+
+        if (filteredMenuItems.length === 0) {
+          container.html(`
+              <div class="col-12">
+                  <div class="empty-state">
+                      <i class="fas fa-utensils"></i>
+                      <h4>No menu items found</h4>
+                      <p>Try adjusting your search criteria</p>
+                  </div>
+              </div>
+          `);
+        } else {
+          filteredMenuItems.slice(0, 9).forEach((item) => {
+            // Limit to 9 items for better performance
+            const restaurant = restaurants.find(
+              (r) => r.id === item.restaurantId
+            );
+            const menuCard = createMenuItemCard(item, restaurant);
+            container.append(menuCard);
+          });
+        }
+      }
+
+      // Utility functions
+      function getPriceSymbol(priceRange) {
+        const priceMap = {
+          budget: "$",
+          moderate: "$$",
+          premium: "$$$",
+        };
+        return priceMap[priceRange] || "$";
+      }
+
+      function showNotification(message, type = "info") {
+        const alertClass =
+          type === "success"
+            ? "alert-success"
+            : type === "warning"
+            ? "alert-warning"
+            : type === "danger"
+            ? "alert-danger"
+            : "alert-info";
+
+        const notification = $(`
+            <div class="alert ${alertClass} alert-dismissible fade show position-fixed" 
+                 style="top: 100px; right: 20px; z-index: 9999; max-width: 300px;">
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `);
+
+        $("body").append(notification);
+
+        // Auto-dismiss after 3 seconds
+        setTimeout(() => {
+          notification.alert("close");
+        }, 3000);
+      }
+
+      function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      }
+    </script>
+  </body>
+</html>
